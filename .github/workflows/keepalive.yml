@@ -1,0 +1,14 @@
+name: Keep IDX Alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # setiap 10 menit
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Curl request
+        run: |
+          curl -s https://5678-firebase-n8n-1755835776241.cluster-nzwlpk54dvagsxetkvxzbvslyi.cloudworkstations.dev > /dev/null
